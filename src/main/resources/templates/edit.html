@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>EMS</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    body {
+        background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 30px;
+    }
+
+    h1 {
+        margin-bottom: 20px;
+        color: #333;
+        font-size: 32px;
+        text-align: center;
+    }
+
+    form {
+        width: 100%;
+        max-width: 500px;
+        margin-bottom: 20px;
+        padding: 20px 30px;
+        background: #ffffffdd;
+        border-radius: 16px;
+        box-shadow: 0 6px 25px rgba(0, 0, 0, 0.15);
+        backdrop-filter: blur(6px);
+    }
+
+    table {
+        width: 100%;
+    }
+
+    td {
+        padding: 10px 0;
+        font-size: 15px;
+        color: #444;
+    }
+
+    input {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        font-size: 15px;
+        outline: none;
+        transition: 0.25s;
+    }
+
+    input:focus {
+        border-color: #007bff;
+        box-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
+    }
+
+    span {
+        margin-left: 5px;
+        font-size: 14px;
+        color: #555;
+    }
+
+    button {
+        padding: 12px 25px;
+        font-size: 16px;
+        background-color: #007bff;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: 0.3s ease;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        margin-top: 10px;
+    }
+
+    button:hover {
+        background-color: #0056d6;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+    }
+
+    .back-btn-container {
+        text-align: center;
+        margin-top: 15px;
+    }
+</style>
+
+</head>
+<body>
+<div align="center">
+		<h1>EDIT EMPLOYEE RECORD</h1>
+	
+		<form action="/update" method="post">
+		<input type="hidden" name="id" th:value="${emp.id}">
+			<table>
+				<tr>
+					<td><label for="name">Name</label></td>
+					<td><input type="text" name="name" id="name" th:value="${emp.name}"   placeholder="Enter Name"></td>
+				</tr>
+				<tr>
+					<td><label for="mobile">Mobile</label></td>
+					<td><input type="number" name="mobile" id="mobile" th:value="${emp.mobile}"  placeholder="Enter mobile numnber"></td>
+				</tr>	
+				<tr>
+					<td><label for="salary">salary</label></td>
+					<td><input type="number" name="salary" id="salary" th:value="${emp.salary}"  placeholder="Enter salary"></td>
+				</tr>
+				<tr>
+					<td><label for="department">Department</label></td>
+					<td><input type="text" name="department" id="department" th:value="${emp.department}"  placeholder="Enter department "></td>
+				</tr>		
+				<tr>
+					<td><label for="doj">doj</label></td>
+					<td><input type="date" name="doj" id="doj" th:value="${emp.doj}"  placeholder="Enter doj"></td>
+				</tr>
+				
+				
+			</table>
+			<a href="/manage"><button>UPDATE</button></a>
+		
+		
+		</form>
+		<a href="/"> <button>back</button></a>
+	
+	
+	
+	</div>
+	<script th:if="${message}">
+		alert("[[${message}]]");
+	</script>
+
+</body>
+</html>
